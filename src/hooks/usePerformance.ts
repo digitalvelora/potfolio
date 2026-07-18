@@ -10,20 +10,15 @@ import type { PerformanceSettings, QualityTier } from '@/types/portfolio';
 function detectTier(): QualityTier {
   if (typeof window === 'undefined') return 'high';
 
-  // Check for mobile
   const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
     navigator.userAgent
   );
 
   if (isMobile) return 'low';
 
-  // Check hardware concurrency (CPU cores)
   const cores = navigator.hardwareConcurrency || 4;
-
-  // Check device memory (Chrome only)
   const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory || 8;
 
-  // Check if WebGL2 is available
   const canvas = document.createElement('canvas');
   const gl = canvas.getContext('webgl2');
   const hasWebGL2 = !!gl;
@@ -37,34 +32,34 @@ function detectTier(): QualityTier {
 const SETTINGS: Record<QualityTier, PerformanceSettings> = {
   high: {
     tier: 'high',
-    sphereParticleCount: 2000,
-    fieldParticleCount: 800,
+    sphereParticleCount: 1000,
+    fieldParticleCount: 0,
     dpr: Math.min(window?.devicePixelRatio || 2, 2),
-    enableBloom: true,
-    enableDOF: true,
-    enableAO: true,
-    enableChromaticAberration: true,
-    enableShadows: true,
-    enableReflections: true,
-  },
-  medium: {
-    tier: 'medium',
-    sphereParticleCount: 1200,
-    fieldParticleCount: 400,
-    dpr: Math.min(window?.devicePixelRatio || 1.5, 1.5),
-    enableBloom: true,
+    enableBloom: false,
     enableDOF: false,
     enableAO: false,
     enableChromaticAberration: false,
     enableShadows: false,
     enableReflections: true,
   },
+  medium: {
+    tier: 'medium',
+    sphereParticleCount: 600,
+    fieldParticleCount: 0,
+    dpr: Math.min(window?.devicePixelRatio || 1.5, 1.5),
+    enableBloom: false,
+    enableDOF: false,
+    enableAO: false,
+    enableChromaticAberration: false,
+    enableShadows: false,
+    enableReflections: false,
+  },
   low: {
     tier: 'low',
-    sphereParticleCount: 600,
-    fieldParticleCount: 200,
+    sphereParticleCount: 400,
+    fieldParticleCount: 0,
     dpr: 1,
-    enableBloom: true,
+    enableBloom: false,
     enableDOF: false,
     enableAO: false,
     enableChromaticAberration: false,
@@ -77,11 +72,10 @@ export function usePerformance(): PerformanceSettings {
   const [tier, setTier] = useState<QualityTier>('high');
 
   useEffect(() => {
-    setTier(detectTier());
+    setTimeout(() => setTier(detectTier()), 0);
   }, []);
 
   const settings = useMemo(() => {
-    // Create a safe copy with correct DPR for current environment
     const base = { ...SETTINGS[tier] };
     if (typeof window !== 'undefined') {
       base.dpr = tier === 'high'

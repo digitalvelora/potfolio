@@ -1,5 +1,5 @@
 // =============================================================================
-// AetherGrowth Portfolio — Zustand State Store
+// Velora Portfolio — Zustand State Store
 // =============================================================================
 'use client';
 

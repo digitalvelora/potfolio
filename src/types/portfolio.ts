@@ -1,5 +1,5 @@
 // =============================================================================
-// AetherGrowth Portfolio — Type Definitions
+// Velora Portfolio — Type Definitions
 // =============================================================================
 
 export interface Project {

@@ -1,5 +1,5 @@
 // =============================================================================
-// AetherGrowth Portfolio — Project Data
+// Velora Portfolio — Project Data
 // 8 sample portfolio projects with full case study data
 // =============================================================================
 
@@ -60,7 +60,7 @@ export const projects: Project[] = [
         { name: 'TensorFlow', icon: '🧠', category: 'analytics', color: '#ff6f00' },
       ],
       testimonial: {
-        quote: 'AetherGrowth didn\'t just build us a website — they engineered an entire digital growth system. Our revenue tripled in under a year.',
+        quote: 'Velora didn\'t just build us a website — they engineered an entire digital growth system. Our revenue tripled in under a year.',
         author: 'Sarah Chen',
         role: 'CEO',
         company: 'Nexus Fashion',
@@ -365,7 +365,7 @@ export const projects: Project[] = [
         { name: 'Vercel', icon: '▲', category: 'cloud', color: '#000000' },
       ],
       testimonial: {
-        quote: 'A 94% completion rate is unheard of in EdTech. AetherGrowth built something that truly understands how students learn.',
+        quote: 'A 94% completion rate is unheard of in EdTech. Velora built something that truly understands how students learn.',
         author: 'Prof. David Kim',
         role: 'Dean of Digital Learning',
         company: 'Cerebro Academy',

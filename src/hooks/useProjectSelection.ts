@@ -20,8 +20,7 @@ export function useProjectSelection(): UseProjectSelectionReturn {
   const selectProject = usePortfolioStore((s) => s.selectProject);
   const setViewMode = usePortfolioStore((s) => s.setViewMode);
   const setIsTransitioning = usePortfolioStore((s) => s.setIsTransitioning);
-  const unfreezeRotation = usePortfolioStore((s) => s.unfreezeRotation);
-  const savedRotation = usePortfolioStore((s) => s.savedRotation);
+    const unfreezeRotation = usePortfolioStore((s) => s.unfreezeRotation);
 
   const savedCameraPos = useRef(new THREE.Vector3());
   const savedCameraLookAt = useRef(new THREE.Vector3());
