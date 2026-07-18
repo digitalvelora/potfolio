@@ -7,10 +7,8 @@ import { usePortfolioStore } from '@/stores/portfolioStore';
 import { use3DMouseTracking } from '@/hooks/useAnimations';
 import Header from '@/components/ui/Header';
 import LoadingScreen from '@/components/ui/LoadingScreen';
-import AnimatedCounter from '@/components/ui/AnimatedCounter';
 import { projects } from '@/data/projects';
-import CaseStudy from '@/components/ui/CaseStudy';
-import { AnimatedText } from '@/components/AnimatedText';
+import ProjectShowcase from '@/components/ui/ProjectShowcase';
 import { StaggerContainer, FadeInOnScroll } from '@/components/ScrollTrigger';
 
 const PortfolioUniverse = dynamic(
@@ -18,32 +16,49 @@ const PortfolioUniverse = dynamic(
   { ssr: false }
 );
 
+const whoWeHelp = [
+  {
+    title: 'Startups',
+    description: 'Helping founders launch quickly with scalable websites and digital systems.',
+  },
+  {
+    title: 'Local Businesses',
+    description: 'Helping businesses attract more customers through modern online experiences.',
+  },
+  {
+    title: 'Restaurants',
+    description: 'Online menus, ordering systems, booking solutions, and customer engagement.',
+  },
+  {
+    title: 'Doctors & Clinics',
+    description: 'Professional websites, appointment flows, and patient communication.',
+  },
+  {
+    title: 'Coaches & Consultants',
+    description: 'Personal brands, lead funnels, and automated client onboarding.',
+  },
+];
+
 const services = [
   {
-    title: 'Conversion Systems',
-    description: 'Landing pages, funnels, and product paths tuned around measurable revenue movement.',
+    title: 'Website Development',
+    description: 'Beautiful, fast, responsive websites designed to build trust and convert visitors into customers.',
   },
   {
-    title: 'Automation Layers',
-    description: 'CRM, lead routing, reporting, and AI-assisted workflows that remove operational drag.',
+    title: 'WhatsApp Automation',
+    description: 'Automated replies, lead qualification, reminders, follow-ups, and customer communication.',
   },
   {
-    title: 'Growth Intelligence',
-    description: 'SEO, analytics, and experiment loops that make every next decision sharper.',
+    title: 'Business Automation',
+    description: 'Workflow automation, CRM integrations, lead management, internal processes, and operational efficiency.',
   },
 ];
 
 const processSteps = [
-  'Audit the growth leaks',
-  'Design the sharpest path',
-  'Build the conversion engine',
-  'Measure, learn, and compound',
-];
-
-const highlights = [
-  { value: 42, suffix: '%', label: 'Avg. lift in qualified leads' },
-  { value: 3.1, suffix: 'x', label: 'Pipeline visibility improvement' },
-  { value: 28, suffix: 'd', label: 'Typical first launch window' },
+  'Understand Your Business',
+  'Plan the Right Solution',
+  'Design & Build',
+  'Launch, Optimize & Scale',
 ];
 
 export default function Home() {
@@ -70,8 +85,9 @@ export default function Home() {
 
       <div className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_50%_18%,rgba(34,211,238,0.11),transparent_31%),linear-gradient(180deg,rgba(9,9,11,0)_0%,#09090b_82%)]" />
 
-      <section className="relative z-10 flex min-h-[82vh] items-center px-6 pb-16 pt-32">
-        <div className="mx-auto grid w-full max-w-6xl gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
+      {/* HERO SECTION */}
+      <section className="relative z-10 flex min-h-screen items-center px-6 pt-24 pb-16 justify-center text-center">
+        <div className="mx-auto w-full max-w-5xl">
           <motion.div
             initial={{ opacity: 0, y: 32 }}
             animate={{ opacity: 1, y: 0 }}
@@ -81,61 +97,45 @@ export default function Home() {
               rotateX: rotation.rotateX * 0.5,
               rotateY: rotation.rotateY * 0.5,
             }}
+            className="flex flex-col items-center"
           >
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3, ease: 'easeOut' }}
-              className="mb-5 text-xs font-semibold uppercase tracking-[0.28em] text-cyan-accent"
+              className="mb-8 text-xs font-semibold uppercase tracking-[0.28em] text-cyan-accent"
             >
               Digital Agency
             </motion.p>
 
-            {/* Velora Wordmark with Cinematic Entrance */}
+            {/* Main Heading */}
             <motion.h1
               initial={{ opacity: 0, scale: 0.95, y: 40 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 1.2, delay: 0.4, ease: [0.23, 1, 0.32, 1] }}
-              className="max-w-4xl text-7xl font-bold leading-[0.98] tracking-normal text-star-white md:text-8xl lg:text-9xl"
+              className="max-w-5xl text-5xl font-bold leading-[1.1] tracking-tight text-star-white md:text-7xl lg:text-8xl"
               style={{
                 fontFamily: 'var(--font-display)',
                 textShadow:
                   '0 8px 32px rgba(34, 211, 238, 0.1), 0 32px 64px rgba(34, 211, 238, 0.05)',
               }}
             >
-              Velora
+              We Build Digital Experiences That Drive Real Business Growth.
             </motion.h1>
 
-            {/* Tagline with Staggered Character Animation */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
-              className="mt-7"
-            >
-              <AnimatedText
-                text="We Build Digital Experiences That Accelerate Growth."
-                as="p"
-                className="text-xl font-semibold leading-8 text-star-white md:text-2xl"
-                delay={0.8}
-                stagger={0.03}
-              />
-            </motion.div>
-
-            {/* Supporting Copy */}
+            {/* Sub Heading */}
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 1.2, ease: 'easeOut' }}
-              className="mt-5 max-w-2xl text-base leading-8 text-[#a1a1aa] md:text-lg"
+              className="mt-8 max-w-3xl text-base leading-8 text-[#a1a1aa] md:text-xl"
             >
-              From high-converting websites to AI automation and growth systems, we help
-              ambitious businesses scale faster with technology.
+              We help local businesses and ambitious startups generate more leads, automate repetitive work, and build a stronger online presence through modern websites and intelligent automation.
             </motion.p>
 
-            {/* CTA Buttons with Staggered Animation */}
+            {/* CTA Buttons */}
             <motion.div
-              className="mt-9 flex flex-col gap-3 sm:flex-row"
+              className="mt-12 flex flex-col gap-4 sm:flex-row justify-center"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{
@@ -148,15 +148,11 @@ export default function Home() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                transition={{
-                  type: 'spring',
-                  stiffness: 120,
-                  damping: 20,
-                }}
+                transition={{ type: 'spring', stiffness: 120, damping: 20 }}
               >
                 <a
                   href="#contact"
-                  className="inline-flex h-12 items-center justify-center rounded-lg bg-cyan-accent px-6 text-sm font-bold text-[#071114] transition hover:bg-[#67e8f9] hover:shadow-lg hover:shadow-cyan-accent/30"
+                  className="inline-flex h-14 items-center justify-center rounded-xl bg-cyan-accent px-8 text-sm font-bold text-[#071114] transition hover:bg-[#67e8f9] hover:shadow-lg hover:shadow-cyan-accent/30"
                 >
                   Start Your Project
                 </a>
@@ -166,54 +162,23 @@ export default function Home() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                transition={{
-                  type: 'spring',
-                  stiffness: 120,
-                  damping: 20,
-                }}
+                transition={{ type: 'spring', stiffness: 120, damping: 20 }}
               >
                 <a
-                  href="#portfolio-universe"
-                  className="inline-flex h-12 items-center justify-center rounded-lg border border-white/10 bg-white/3 px-6 text-sm font-semibold text-star-white backdrop-blur transition hover:border-cyan-accent/40 hover:bg-white/6 hover:shadow-lg hover:shadow-cyan-accent/10"
+                  href="#work"
+                  className="inline-flex h-14 items-center justify-center rounded-xl border border-white/10 bg-white/5 px-8 text-sm font-semibold text-star-white backdrop-blur transition hover:border-cyan-accent/40 hover:bg-white/10 hover:shadow-lg hover:shadow-cyan-accent/10"
                 >
                   View Our Work
                 </a>
               </motion.div>
             </motion.div>
           </motion.div>
-
-          {/* Stats Cards with Count-up Animation */}
-          <StaggerContainer
-            className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1"
-            delay={1}
-            staggerChildren={0.1}
-          >
-            {highlights.map((item) => (
-              <motion.div
-                key={item.label}
-                initial={{ opacity: 0, y: 20, scale: 0.9 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                whileHover={{
-                  scale: 1.02,
-                  boxShadow: '0 8px 32px rgba(34, 211, 238, 0.1)',
-                }}
-                className="rounded-lg border border-white/10 bg-white/5 p-5 backdrop-blur transition-all"
-              >
-                <AnimatedCounter
-                  value={item.value}
-                  suffix={item.suffix}
-                  duration={2}
-                  color="#f0f0f5"
-                />
-                <div className="mt-2 text-sm leading-6 text-[#a1a1aa]">{item.label}</div>
-              </motion.div>
-            ))}
-          </StaggerContainer>
         </div>
       </section>
 
+      {/* PROJECT SECTION */}
       <section
-        id="portfolio-universe"
+        id="work"
         className="relative z-10 min-h-screen overflow-hidden border-y border-white/6 bg-space-black"
       >
         <PortfolioUniverse />
@@ -233,7 +198,7 @@ export default function Home() {
                 className="text-3xl font-bold tracking-normal text-star-white md:text-5xl"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
-                Select a signal. Open the system behind it.
+                Explore our featured work.
               </h2>
             </motion.div>
 
@@ -251,21 +216,82 @@ export default function Home() {
         )}
       </section>
 
-      <section className="relative z-10 px-6 py-24 md:py-32">
-        <div className="mx-auto w-full max-w-6xl">
-          <FadeInOnScroll className="mb-12 max-w-3xl" delay={0} duration={0.8}>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-cyan-accent">
-              What We Build
-            </p>
+      {/* ABOUT SECTION */}
+      <section id="about" className="relative z-10 px-6 py-32 md:py-40">
+        <div className="mx-auto w-full max-w-4xl text-center">
+          <FadeInOnScroll delay={0} duration={0.8}>
             <h2
-              className="text-4xl font-bold leading-tight tracking-normal text-star-white md:text-6xl"
+              className="text-4xl font-bold leading-tight tracking-tight text-star-white md:text-6xl mb-12"
               style={{ fontFamily: 'var(--font-display)' }}
             >
-              Clean strategy, sharp execution, measurable momentum.
+              Built for Businesses That Want to Grow Smarter.
+            </h2>
+            <div className="space-y-8 text-lg md:text-2xl text-muted-gray leading-relaxed font-light">
+              <p>
+                Velora helps businesses move faster by combining high-performance websites with practical automation.
+              </p>
+              <p>
+                Instead of adding more manual work, we build systems that generate leads, automate communication, and improve customer experience.
+              </p>
+              <p className="text-star-white font-medium">
+                Whether you&apos;re launching a startup or scaling a local business, our goal is simple:<br/>
+                <span className="text-cyan-accent">Help you save time, look more professional, and convert more visitors into customers.</span>
+              </p>
+            </div>
+          </FadeInOnScroll>
+        </div>
+      </section>
+
+      {/* WHO WE HELP */}
+      <section className="relative z-10 px-6 pb-24 md:pb-32 bg-[linear-gradient(180deg,rgba(9,9,11,0)_0%,rgba(34,211,238,0.03)_100%)]">
+        <div className="mx-auto w-full max-w-6xl">
+          <FadeInOnScroll className="mb-16 max-w-3xl" delay={0} duration={0.8}>
+            <h2
+              className="text-4xl font-bold leading-tight tracking-normal text-star-white md:text-5xl"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              Who We Work With
             </h2>
           </FadeInOnScroll>
 
-          <StaggerContainer className="grid gap-4 md:grid-cols-3" staggerChildren={0.12}>
+          <StaggerContainer className="grid gap-4 md:grid-cols-2 lg:grid-cols-3" staggerChildren={0.12}>
+            {whoWeHelp.map((item, i) => (
+              <motion.article
+                key={item.title}
+                custom={i}
+                initial={{ opacity: 0, y: 40, scale: 0.95 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: '-100px' }}
+                transition={{ duration: 0.6, delay: i * 0.1, ease: [0.23, 1, 0.32, 1] }}
+                whileHover={{ scale: 1.02, backgroundColor: 'rgba(255,255,255,0.05)' }}
+                className="relative overflow-hidden rounded-2xl border border-white/5 bg-white/3 p-8 backdrop-blur-md transition-all duration-300"
+              >
+                <h3 className="text-2xl font-semibold text-star-white mb-4">{item.title}</h3>
+                <p className="text-base leading-7 text-muted-gray">
+                  {item.description}
+                </p>
+              </motion.article>
+            ))}
+          </StaggerContainer>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section className="relative z-10 px-6 py-24 md:py-32">
+        <div className="mx-auto w-full max-w-6xl">
+          <FadeInOnScroll className="mb-16 max-w-3xl" delay={0} duration={0.8}>
+            <h2
+              className="text-4xl font-bold leading-tight tracking-normal text-star-white md:text-5xl mb-4"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              What We Build
+            </h2>
+            <p className="text-xl text-muted-gray">
+              Practical digital systems designed to help businesses grow.
+            </p>
+          </FadeInOnScroll>
+
+          <StaggerContainer className="grid gap-6 md:grid-cols-3" staggerChildren={0.15}>
             {services.map((service, i) => (
               <motion.article
                 key={service.title}
@@ -275,46 +301,46 @@ export default function Home() {
                 viewport={{ once: true, margin: '-100px' }}
                 transition={{
                   duration: 0.6,
-                  delay: i * 0.12,
+                  delay: i * 0.15,
                   ease: [0.23, 1, 0.32, 1],
                 }}
                 whileHover={{
                   scale: 1.03,
-                  borderColor: 'rgba(34, 211, 238, 0.5)',
+                  borderColor: 'rgba(34, 211, 238, 0.4)',
                   boxShadow: '0 24px 48px rgba(34, 211, 238, 0.08)',
                 }}
-                className="relative overflow-hidden rounded-lg border border-white/10 bg-white/5 p-6 backdrop-blur transition-all duration-300 hover:bg-white/10"
+                className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0d1114] p-8 backdrop-blur transition-all duration-300 hover:bg-[#11171a]"
                 style={{ perspective: '1000px' }}
               >
-                {/* Animated top bar */}
-                <motion.div
-                  className="mb-6 h-1 w-10 rounded-full bg-cyan-accent"
-                  initial={{ scaleX: 0, originX: 0 }}
-                  whileInView={{ scaleX: 1 }}
-                  viewport={{ once: true, margin: '-100px' }}
-                  transition={{ duration: 0.6, delay: (i + 1) * 0.12 }}
-                />
-
-                <h3 className="text-xl font-bold text-star-white">{service.title}</h3>
-                <p className="mt-4 text-sm leading-7 text-[#a1a1aa]">
-                  {service.description}
-                </p>
+                <div>
+                  <motion.div
+                    className="mb-8 h-1.5 w-12 rounded-full bg-cyan-accent"
+                    initial={{ scaleX: 0, originX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true, margin: '-100px' }}
+                    transition={{ duration: 0.6, delay: (i + 1) * 0.12 }}
+                  />
+                  <h3 className="text-2xl font-bold text-star-white mb-4">{service.title}</h3>
+                  <p className="text-base leading-7 text-[#a1a1aa]">
+                    {service.description}
+                  </p>
+                </div>
               </motion.article>
             ))}
           </StaggerContainer>
 
           {/* Process Timeline Section */}
-          <div className="mt-20">
-            <FadeInOnScroll className="mb-12 max-w-3xl" delay={0} duration={0.8}>
-              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-cyan-accent">
-                Our Process
-              </p>
+          <div className="mt-32">
+            <FadeInOnScroll className="mb-16 max-w-3xl" delay={0} duration={0.8}>
               <h3
-                className="text-3xl font-bold leading-tight tracking-normal text-star-white md:text-4xl"
+                className="text-3xl font-bold leading-tight tracking-normal text-star-white md:text-5xl mb-4"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
-                The roadmap to your growth.
+                Our Process
               </h3>
+              <p className="text-xl text-muted-gray">
+                A simple roadmap from idea to growth.
+              </p>
             </FadeInOnScroll>
 
             <StaggerContainer className="grid gap-4 lg:grid-cols-4" staggerChildren={0.1}>
@@ -322,7 +348,7 @@ export default function Home() {
                 <motion.div
                   key={step}
                   custom={index}
-                  initial={{ opacity: 0, x: index % 2 === 0 ? -60 : 60, y: 30 }}
+                  initial={{ opacity: 0, x: index % 2 === 0 ? -40 : 40, y: 30 }}
                   whileInView={{ opacity: 1, x: 0, y: 0 }}
                   viewport={{ once: true, margin: '-100px' }}
                   transition={{
@@ -334,19 +360,20 @@ export default function Home() {
                     scale: 1.03,
                     boxShadow: '0 12px 24px rgba(34, 211, 238, 0.1)',
                   }}
-                  className="relative overflow-hidden rounded-lg border border-white/8 bg-white/2 p-5 backdrop-blur transition-all"
+                  className="relative overflow-hidden rounded-xl border border-white/8 bg-white/2 p-6 backdrop-blur transition-all"
                 >
                   {/* Animated number fill */}
                   <motion.div
-                    className="mb-5 text-sm font-bold text-cyan-accent"
-                    initial={{ color: 'rgba(34, 211, 238, 0.3)' }}
-                    whileInView={{ color: '#22d3ee' }}
+                    className="mb-6 text-3xl font-bold text-cyan-accent opacity-50"
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 0.5 }}
                     viewport={{ once: true, margin: '-100px' }}
                     transition={{ duration: 0.6, delay: (index + 1) * 0.1 }}
+                    style={{ fontFamily: 'var(--font-display)' }}
                   >
                     0{index + 1}
                   </motion.div>
-                  <div className="text-lg font-semibold text-star-white">{step}</div>
+                  <div className="text-xl font-semibold text-star-white">{step}</div>
 
                   {/* Connecting line (visible on larger screens except last) */}
                   {index < processSteps.length - 1 && (
@@ -365,10 +392,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="contact" className="relative z-10 px-6 pb-28">
+      {/* CONTACT SECTION */}
+      <section id="contact" className="relative z-10 px-6 pb-24 md:pb-32">
         <FadeInOnScroll className="mx-auto w-full max-w-6xl" delay={0} duration={0.8}>
           <motion.div
-            className="flex w-full flex-col gap-8 rounded-lg border border-cyan-accent/20 bg-gradient-to-br from-[#0d1114] to-space-black p-8 md:flex-row md:items-center md:justify-between md:p-10 overflow-hidden relative"
+            className="flex w-full flex-col gap-10 rounded-2xl border border-cyan-accent/20 bg-gradient-to-br from-[#0d1114] to-space-black p-10 md:flex-row md:items-center md:justify-between md:p-16 overflow-hidden relative"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true, margin: '-100px' }}
@@ -380,59 +408,96 @@ export default function Home() {
           >
             {/* Animated background glow */}
             <motion.div
-              className="absolute inset-0 opacity-0 bg-radial-gradient pointer-events-none"
+              className="absolute inset-0 opacity-0 bg-[radial-gradient(circle_at_center,rgba(34,211,238,0.1),transparent)] pointer-events-none"
               animate={{
                 opacity: [0.1, 0.2, 0.1],
               }}
               transition={{ duration: 4, repeat: Infinity }}
             />
 
-            <div className="relative z-10">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-cyan-accent">
-                Ready to Accelerate?
-              </p>
+            <div className="relative z-10 max-w-2xl">
               <motion.h2
-                className="max-w-3xl text-3xl font-bold leading-tight tracking-normal text-star-white md:text-5xl"
+                className="text-4xl font-bold leading-tight tracking-normal text-star-white md:text-6xl mb-6"
                 style={{ fontFamily: 'var(--font-display)' }}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-100px' }}
                 transition={{ duration: 0.8, delay: 0.1 }}
               >
-                Let&apos;s build something extraordinary together.
+                Let&apos;s Build Something Great Together.
               </motion.h2>
+              <motion.p
+                className="text-lg text-muted-gray leading-relaxed"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-100px' }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+              >
+                Whether you need a modern website, WhatsApp automation, or complete business automation, we&apos;d love to hear about your project.
+              </motion.p>
             </div>
 
             <motion.div
-              className="flex shrink-0 flex-col gap-3 sm:flex-row md:flex-col relative z-10"
+              className="flex shrink-0 flex-col gap-4 sm:flex-row md:flex-col relative z-10"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-100px' }}
-              transition={{ duration: 0.8, delay: 0.2 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
             >
               <motion.a
-                href="mailto:hello@velora.io?subject=Start%20a%20Project"
-                className="inline-flex h-12 items-center justify-center rounded-lg bg-cyan-accent px-6 text-sm font-bold text-[#071114] transition hover:bg-[#67e8f9] hover:shadow-lg hover:shadow-cyan-accent/30"
+                href="mailto:veloraproduction01@gmail.com?subject=Start%20a%20Project"
+                className="inline-flex h-14 items-center justify-center rounded-xl bg-cyan-accent px-8 text-sm font-bold text-[#071114] transition hover:bg-[#67e8f9] hover:shadow-lg hover:shadow-cyan-accent/30 whitespace-nowrap"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
                 Start Your Project
               </motion.a>
               <motion.a
-                href="mailto:hello@velora.io?subject=Discovery%20Call"
-                className="inline-flex h-12 items-center justify-center rounded-lg border border-white/10 px-6 text-sm font-semibold text-star-white transition hover:border-cyan-accent/40 hover:bg-white/5 hover:shadow-lg hover:shadow-cyan-accent/10"
+                href="mailto:veloraproduction01@gmail.com?subject=Inquiry"
+                className="inline-flex h-14 items-center justify-center rounded-xl border border-white/10 px-8 text-sm font-semibold text-star-white transition hover:border-cyan-accent/40 hover:bg-white/5 hover:shadow-lg hover:shadow-cyan-accent/10 whitespace-nowrap"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                Book a Call
+                Email Us
               </motion.a>
             </motion.div>
           </motion.div>
         </FadeInOnScroll>
       </section>
 
+      {/* FOOTER */}
+      <footer className="relative z-10 border-t border-white/10 bg-[#09090b] px-6 py-12 md:py-16 text-center md:text-left">
+        <div className="mx-auto w-full max-w-6xl flex flex-col md:flex-row justify-between items-center md:items-start gap-8">
+          <div className="max-w-xs">
+            <span
+              className="text-2xl font-bold tracking-tight text-star-white mb-4 block"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              Velora
+            </span>
+            <p className="text-sm text-muted-gray leading-relaxed mb-6">
+              Building websites and automation that help businesses grow smarter.
+            </p>
+            <a href="mailto:veloraproduction01@gmail.com" className="text-sm font-medium text-cyan-accent hover:underline">
+              veloraproduction01@gmail.com
+            </a>
+          </div>
+          
+          <nav className="flex flex-col gap-3 text-sm font-medium text-star-white/70">
+            <span className="text-xs uppercase tracking-widest text-muted-gray/50 mb-2 font-bold">Navigation</span>
+            <a href="#work" className="hover:text-cyan-accent transition-colors">Work</a>
+            <a href="#about" className="hover:text-cyan-accent transition-colors">About</a>
+            <a href="#contact" className="hover:text-cyan-accent transition-colors">Contact</a>
+          </nav>
+        </div>
+        
+        <div className="mx-auto w-full max-w-6xl mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-muted-gray/50">
+          <p>© 2026 Velora. All rights reserved.</p>
+        </div>
+      </footer>
+
       {selectedProject && viewMode === 'caseStudy' && (
-        <CaseStudy
+        <ProjectShowcase
           project={selectedProject}
           onClose={() => {
             unfreezeRotation();

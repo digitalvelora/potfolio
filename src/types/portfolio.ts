@@ -5,98 +5,14 @@
 export interface Project {
   id: string;
   title: string;
-  category: ProjectCategory;
+  category: string;
   description: string;
-  shortDescription: string;
-  thumbnail: string;
-  resultMetric: string;
+  url: string;
   resultValue: string;
   color: string;
-  caseStudy: CaseStudy;
-}
-
-export type ProjectCategory =
-  | 'E-Commerce'
-  | 'SaaS'
-  | 'Healthcare'
-  | 'FinTech'
-  | 'Real Estate'
-  | 'Education'
-  | 'Agency'
-  | 'AI/ML';
-
-export interface CaseStudy {
-  heroImage: string;
-  heroTagline: string;
-  websiteUrl: string;
-  metrics: Metric[];
-  timeline: TimelineEvent[];
-  seoData: SEODataPoint[];
-  automationWorkflow: WorkflowStep[];
-  technologies: Technology[];
-  testimonial: Testimonial;
-}
-
-export interface Metric {
-  id: string;
-  label: string;
-  value: number;
-  suffix: string;
-  prefix?: string;
-  previousValue?: number;
-  icon: MetricIcon;
-  color: string;
-}
-
-export type MetricIcon =
-  | 'revenue'
-  | 'traffic'
-  | 'conversion'
-  | 'ranking'
-  | 'speed'
-  | 'engagement'
-  | 'leads'
-  | 'roi';
-
-export interface TimelineEvent {
-  id: string;
-  month: string;
-  title: string;
-  description: string;
-  type: 'milestone' | 'launch' | 'optimization' | 'result';
-}
-
-export interface SEODataPoint {
-  month: string;
-  organicTraffic: number;
-  keywords: number;
-  ranking: number;
-  conversions: number;
-}
-
-export interface WorkflowStep {
-  id: string;
-  title: string;
-  description: string;
-  icon: string;
-  connections: string[];
-  position: { x: number; y: number };
-}
-
-export interface Technology {
-  name: string;
-  icon: string;
-  category: 'frontend' | 'backend' | 'database' | 'cloud' | 'analytics' | 'automation';
-  color: string;
-}
-
-export interface Testimonial {
-  quote: string;
-  author: string;
-  role: string;
-  company: string;
-  avatar: string;
-  rating: number;
+  secondaryColor: string;
+  statistics: { label: string; value: number; suffix?: string }[];
+  features: string[];
 }
 
 // =============================================================================

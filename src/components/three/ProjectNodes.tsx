@@ -1,6 +1,6 @@
 // =============================================================================
 // Velora — Project Nodes Container
-// Distributes projects on Fibonacci sphere, manages focus/hover/selection state
+// Distributes projects on opposite sides of the sphere, manages state
 // =============================================================================
 'use client';
 
@@ -11,7 +11,6 @@ import { usePortfolioStore } from '@/stores/portfolioStore';
 import { useFocusDetection } from '@/hooks/useFocusDetection';
 import { useProjectSelection } from '@/hooks/useProjectSelection';
 import { projects } from '@/data/projects';
-import { generateFibonacciPoints } from '@/utils/fibonacciSphere';
 import ProjectNode from '@/components/three/ProjectNode';
 
 // ---------------------------------------------------------------------------
@@ -32,9 +31,12 @@ function ProjectNodesInner() {
   const { handleSelect } = useProjectSelection();
 
   // Tighter orbit radius — 2.2 (closer to sphere)
+  // Hardcoded for exactly 2 projects on opposite sides
   const nodePositions = useMemo(() => {
-    const points = generateFibonacciPoints(projects.length, 2.2);
-    return points.map((p) => [p.x, p.y, p.z] as [number, number, number]);
+    return [
+      [2.2, 0, 0] as [number, number, number],
+      [-2.2, 0, 0] as [number, number, number]
+    ];
   }, []);
 
   // Focus detection
@@ -63,12 +65,9 @@ function ProjectNodesInner() {
     [setHoveredProject]
   );
 
-  const handleClick = useCallback(
-    (id: string, position: THREE.Vector3) => {
-      handleSelect(id, position);
-    },
-    [handleSelect]
-  );
+  const handleClick = (id: string, position: THREE.Vector3) => {
+    handleSelect(id, position);
+  };
 
   // Compute fade opacity per project
   const getFadeOpacity = useCallback(
