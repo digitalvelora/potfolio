@@ -15,66 +15,115 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Digital Velora",
-  icons: {
-    icon: "/logo.svg",
-    shortcut: "/logo.svg",
-    apple: "/logo.svg",
+  metadataBase: new URL("https://digitalvelora.in"),
+
+  title: {
+    default: "Digital Velora | AI, Web Development & Automation Agency",
+    template: "%s | Digital Velora",
   },
+
   description:
-    "Digital Velora builds modern websites, AI-powered applications, SaaS platforms, and automation solutions that help businesses grow faster. Explore our portfolio of innovative digital products.",
+    "Digital Velora is a modern AI and web development agency building premium websites, SaaS applications, automation solutions, and scalable digital products for startups and businesses.",
+
+  applicationName: "Digital Velora",
 
   keywords: [
     "Digital Velora",
     "AI Agency",
     "Web Development",
     "Full Stack Development",
-    "React",
     "Next.js",
-    "Supabase",
+    "React",
     "Node.js",
+    "Supabase",
+    "PostgreSQL",
     "Automation",
+    "SaaS Development",
+    "Portfolio Website",
     "UI UX Design",
-    "Portfolio",
     "Software Development",
-    "Digital Agency",
-    "Modern Websites",
     "Startup Website",
-    "SaaS Development"
+    "Digital Agency",
+    "Website Design",
+    "Frontend Development",
+    "Backend Development",
+    "Cloud Applications",
+    "Business Automation",
+    "Modern Websites",
+    "India Web Agency"
   ],
 
   authors: [
     {
       name: "Digital Velora",
+      url: "https://digitalvelora.in",
     },
   ],
 
   creator: "Digital Velora",
   publisher: "Digital Velora",
 
-  openGraph: {
-    title: "Digital Velora",
-    description:
-      "We craft premium websites, AI-powered applications, and automation solutions for startups and businesses. Discover our portfolio of high-performance digital products.",
-    url: "https://digitalvelora.in",
-    siteName: "Digital Velora",
-    locale: "en_US",
-    type: "website",
-  },
+  category: "Technology",
 
-  twitter: {
-    card: "summary_large_image",
-    title: "Digital Velora",
-    description:
-      "Premium Web Development, AI Solutions & Automation built for modern businesses.",
+  alternates: {
+    canonical: "https://digitalvelora.in",
   },
 
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 
-  metadataBase: new URL("https://digitalvelora.in"),
+  icons: {
+    icon: "/logo.svg",
+    shortcut: "/logo.svg",
+    apple: "/logo.svg",
+  },
+
+  openGraph: {
+    title: "Digital Velora | AI, Web Development & Automation Agency",
+    description:
+      "We build premium websites, AI-powered applications, SaaS platforms, and automation solutions that help startups and businesses grow faster.",
+
+    url: "https://digitalvelora.in",
+    siteName: "Digital Velora",
+
+    locale: "en_US",
+    type: "website",
+
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Digital Velora",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+
+    title: "Digital Velora | AI, Web Development & Automation Agency",
+
+    description:
+      "Premium websites, AI applications, SaaS platforms, and automation solutions for modern businesses.",
+
+    images: ["/og-image.png"],
+
+    creator: "@digitalvelora",
+  },
+
+  verification: {
+    google: "YOUR_GOOGLE_SITE_VERIFICATION_CODE",
+  },
 };
 
 export default function RootLayout({
