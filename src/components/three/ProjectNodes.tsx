@@ -30,13 +30,17 @@ function ProjectNodesInner() {
   // Selection handler (camera fly-in)
   const { handleSelect } = useProjectSelection();
 
-  // Tighter orbit radius — 2.2 (closer to sphere)
-  // Hardcoded for exactly 2 projects on opposite sides
+  // Distribute projects evenly on a circle in the XZ plane with orbit radius 2.2
   const nodePositions = useMemo(() => {
-    return [
-      [2.2, 0, 0] as [number, number, number],
-      [-2.2, 0, 0] as [number, number, number]
-    ];
+    const radius = 2.2;
+    return projects.map((_, i) => {
+      const angle = (i / projects.length) * 2 * Math.PI;
+      return [
+        radius * Math.cos(angle),
+        0,
+        radius * Math.sin(angle)
+      ] as [number, number, number];
+    });
   }, []);
 
   // Focus detection

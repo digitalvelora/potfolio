@@ -92,8 +92,37 @@ function DeviceMockup({ url, title, color }: { url: string; title: string; color
         
         {/* Phone mock in front */}
         <div className="absolute -left-6 -bottom-6 w-1/5 aspect-[9/19.5] rounded-[1.5rem] border border-white/20 bg-[#0c0c0f] shadow-2xl p-2 z-30 hidden md:block transition-transform hover:-translate-y-2 hover:-translate-x-2 duration-500">
-          <div className="absolute top-2 left-1/2 h-3 w-12 -translate-x-1/2 rounded-full bg-[#12121f]" />
-          <div className="w-full h-full bg-gradient-to-br from-white/10 to-transparent rounded-xl border border-white/5" />
+          <div className="absolute top-2 left-1/2 h-3 w-12 -translate-x-1/2 rounded-full bg-[#12121f] z-40" />
+          <div className="relative w-full h-full bg-[#0d0d1a] rounded-xl border border-white/5 overflow-hidden">
+            <AnimatePresence mode="wait">
+              {hasError ? (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  className="absolute inset-0 flex flex-col items-center justify-center bg-space-black p-2 text-center z-20"
+                >
+                  <span className="text-lg">🌐</span>
+                </motion.div>
+              ) : (
+                <>
+                  {!isLoaded && (
+                    <motion.div
+                      exit={{ opacity: 0 }}
+                      className="absolute inset-0 z-10 flex items-center justify-center bg-gradient-to-br from-white/5 to-transparent"
+                    >
+                      <div className="h-full w-[200%] animate-[shimmer_2s_infinite] bg-gradient-to-r from-transparent via-white/10 to-transparent absolute inset-0" />
+                    </motion.div>
+                  )}
+                  <iframe
+                    src={url}
+                    title={`${title} - Mobile Preview`}
+                    loading="lazy"
+                    className="absolute top-0 left-0 border-none bg-white w-[300%] h-[300%] scale-[0.3333] origin-top-left pointer-events-none"
+                  />
+                </>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
       </motion.div>
     </div>

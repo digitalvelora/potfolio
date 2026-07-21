@@ -15,37 +15,66 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Velora | We Build Digital Experiences That Accelerate Growth",
+  title: "Digital Velora",
+  icons: {
+    icon: "/logo.svg",
+    shortcut: "/logo.svg",
+    apple: "/logo.svg",
+  },
   description:
-    "Velora transforms businesses through premium digital experiences. Explore our portfolio of client transformations — from e-commerce to SaaS, healthcare to fintech.",
+    "Digital Velora builds modern websites, AI-powered applications, SaaS platforms, and automation solutions that help businesses grow faster. Explore our portfolio of innovative digital products.",
+
   keywords: [
-    "digital agency",
-    "web development",
-    "3D portfolio",
-    "digital transformation",
-    "growth engineering",
-    "premium websites",
+    "Digital Velora",
+    "AI Agency",
+    "Web Development",
+    "Full Stack Development",
     "React",
     "Next.js",
+    "Supabase",
+    "Node.js",
+    "Automation",
+    "UI UX Design",
+    "Portfolio",
+    "Software Development",
+    "Digital Agency",
+    "Modern Websites",
+    "Startup Website",
+    "SaaS Development"
   ],
-  authors: [{ name: "Velora" }],
+
+  authors: [
+    {
+      name: "Digital Velora",
+    },
+  ],
+
+  creator: "Digital Velora",
+  publisher: "Digital Velora",
+
   openGraph: {
-    title: "Velora | We Build Digital Experiences That Accelerate Growth",
+    title: "Digital Velora",
     description:
-      "Explore our galaxy of successful client transformations. Each project represents a world of growth.",
-    type: "website",
+      "We craft premium websites, AI-powered applications, and automation solutions for startups and businesses. Discover our portfolio of high-performance digital products.",
+    url: "https://digitalvelora.in",
+    siteName: "Digital Velora",
     locale: "en_US",
+    type: "website",
   },
+
   twitter: {
     card: "summary_large_image",
-    title: "Velora | We Build Digital Experiences That Accelerate Growth",
+    title: "Digital Velora",
     description:
-      "Explore our galaxy of successful client transformations.",
+      "Premium Web Development, AI Solutions & Automation built for modern businesses.",
   },
+
   robots: {
     index: true,
     follow: true,
   },
+
+  metadataBase: new URL("https://digitalvelora.in"),
 };
 
 export default function RootLayout({

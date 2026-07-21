@@ -23,14 +23,21 @@ const DEFAULT_CAMERA = {
 // ---------------------------------------------------------------------------
 
 function CameraRigInner() {
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const setIsLoaded = usePortfolioStore((s) => s.setIsLoaded);
+  const isLoaded = usePortfolioStore((s) => s.isLoaded);
   const selectedProjectId = usePortfolioStore((s) => s.selectedProjectId);
   const viewMode = usePortfolioStore((s) => s.viewMode);
   const hasAnimated = useRef(false);
   const previousProjectId = useRef<string | null>(null);
   const resetTween = useRef<gsap.core.Tween | null>(null);
   const isResetting = useRef(false);
+
+  // Compute responsive target Z based on aspect ratio to prevent mobile cut-off
+  const aspect = size.width / size.height;
+  const targetZ = aspect < 0.75 
+    ? Math.min(10.5, 6 * (0.75 / aspect))
+    : 6;
 
   // Entry animation - zoom in from closer starting point
   useEffect(() => {
@@ -41,7 +48,7 @@ function CameraRigInner() {
     camera.lookAt(0, 0, 0);
 
     gsap.to(camera.position, {
-      z: DEFAULT_CAMERA.position.z,
+      z: targetZ,
       duration: 1.8,
       ease: 'power3.out',
       onUpdate: () => {
@@ -51,7 +58,7 @@ function CameraRigInner() {
         setIsLoaded(true);
       },
     });
-  }, [camera, setIsLoaded]);
+  }, [camera, setIsLoaded, targetZ]);
 
   useEffect(() => {
     const hadProject = previousProjectId.current !== null;
@@ -72,7 +79,7 @@ function CameraRigInner() {
     resetTween.current = gsap.to(camera.position, {
       x: DEFAULT_CAMERA.position.x,
       y: DEFAULT_CAMERA.position.y,
-      z: DEFAULT_CAMERA.position.z,
+      z: targetZ,
       duration: 0.45,
       ease: 'power3.out',
       overwrite: true,
@@ -83,18 +90,18 @@ function CameraRigInner() {
         camera.position.set(
           DEFAULT_CAMERA.position.x,
           DEFAULT_CAMERA.position.y,
-          DEFAULT_CAMERA.position.z
+          targetZ
         );
         camera.lookAt(0, 0, 0);
         isResetting.current = false;
         resetTween.current = null;
       },
     });
-  }, [camera, selectedProjectId, viewMode]);
+  }, [camera, selectedProjectId, viewMode, targetZ]);
 
   // Very subtle idle floating
   useFrame((state) => {
-    if (isResetting.current) return;
+    if (!isLoaded || isResetting.current) return;
 
     const t = state.clock.elapsedTime;
     const yOffset = Math.sin(t * 0.25) * 0.04;
@@ -104,6 +111,7 @@ function CameraRigInner() {
     if (!currentProjectId) {
       camera.position.y = yOffset;
       camera.position.x = xOffset;
+      camera.position.z = targetZ;
       camera.lookAt(0, 0, 0);
     }
   });

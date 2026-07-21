@@ -68,21 +68,22 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6">
-        {/* Logo */}
-        <motion.span
+        <motion.div
           whileHover={{ scale: 1.05 }}
           onClick={(e) => {
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="text-xl font-bold tracking-tight cursor-pointer"
-          style={{
-            fontFamily: 'var(--font-display)',
-            color: '#f0f0f5',
-          }}
+          className="flex flex-col items-center cursor-pointer"
         >
-          Velora
-        </motion.span>
+          <img src="/logo.svg" alt="Velora Logo" className="h-10 w-10 object-contain" />
+          <span
+            className="text-[11px] font-semibold tracking-widest uppercase text-star-white/80 mt-0.5"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            Digital Velora
+          </span>
+        </motion.div>
 
         {/* Nav items */}
         <nav className="flex items-center gap-6 md:gap-10">

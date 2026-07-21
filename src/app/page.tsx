@@ -445,7 +445,7 @@ export default function Home() {
               transition={{ duration: 0.8, delay: 0.3 }}
             >
               <motion.a
-                href="mailto:veloraproduction01@gmail.com?subject=Start%20a%20Project"
+                href="mailto:contact@digitalvelora.in?subject=Start%20a%20Project"
                 className="inline-flex h-14 items-center justify-center rounded-xl bg-cyan-accent px-8 text-sm font-bold text-[#071114] transition hover:bg-[#67e8f9] hover:shadow-lg hover:shadow-cyan-accent/30 whitespace-nowrap"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -453,7 +453,7 @@ export default function Home() {
                 Start Your Project
               </motion.a>
               <motion.a
-                href="mailto:veloraproduction01@gmail.com?subject=Inquiry"
+                href="mailto:contact@digitalvelora.in?subject=Inquiry"
                 className="inline-flex h-14 items-center justify-center rounded-xl border border-white/10 px-8 text-sm font-semibold text-star-white transition hover:border-cyan-accent/40 hover:bg-white/5 hover:shadow-lg hover:shadow-cyan-accent/10 whitespace-nowrap"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -469,17 +469,20 @@ export default function Home() {
       <footer className="relative z-10 border-t border-white/10 bg-[#09090b] px-6 py-12 md:py-16 text-center md:text-left">
         <div className="mx-auto w-full max-w-6xl flex flex-col md:flex-row justify-between items-center md:items-start gap-8">
           <div className="max-w-xs">
-            <span
-              className="text-2xl font-bold tracking-tight text-star-white mb-4 block"
-              style={{ fontFamily: 'var(--font-display)' }}
-            >
-              Velora
-            </span>
+            <div className="flex items-center justify-center md:justify-start gap-2.5 mb-4">
+              <img src="/logo.svg" alt="Velora Logo" className="h-8 w-auto object-contain" />
+              <span
+                className="text-2xl font-bold tracking-tight text-star-white"
+                style={{ fontFamily: 'var(--font-display)' }}
+              >
+                Digital Velora
+              </span>
+            </div>
             <p className="text-sm text-muted-gray leading-relaxed mb-6">
               Building websites and automation that help businesses grow smarter.
             </p>
-            <a href="mailto:veloraproduction01@gmail.com" className="text-sm font-medium text-cyan-accent hover:underline">
-              veloraproduction01@gmail.com
+            <a href="mailto:contact@digitalvelora.in" className="text-sm font-medium text-cyan-accent hover:underline">
+              contact@digitalvelora.in
             </a>
           </div>
           

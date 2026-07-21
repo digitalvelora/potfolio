@@ -106,7 +106,9 @@ export default function LoadingScreen({ isLoaded }: LoadingScreenProps) {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: 'easeOut' }}
+              className="flex flex-col items-center"
             >
+              <img src="/logo.svg" alt="Velora Logo" className="h-16 w-auto mb-4 object-contain" />
               <h1
                 className="text-3xl font-semibold lg:text-4xl tracking-tight"
                 style={{
@@ -114,7 +116,7 @@ export default function LoadingScreen({ isLoaded }: LoadingScreenProps) {
                   color: '#f0f0f5',
                 }}
               >
-                Velora
+                Digital Velora
               </h1>
             </motion.div>
 

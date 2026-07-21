@@ -42,5 +42,30 @@ export const projects: Project[] = [
       'User Profiles & Interactions',
       'Real-time Likes & Comments'
     ]
-  }
+  },{
+  id: 'reddit-clone',
+  title: 'Agora Social Platform',
+  category: 'Social Media',
+  url: 'https://superbase-five.vercel.app/',
+  description:
+    'A Reddit-inspired full-stack social platform built with React and Supabase. Users can authenticate, create posts, join discussions, upvote content, comment in real time, and interact through a modern, responsive interface powered by PostgreSQL and Row Level Security (RLS).',
+  resultValue: 'Real-time',
+  color: '#14b8a6', // Teal
+  secondaryColor: '#06b6d4', // Cyan
+  statistics: [
+    { label: 'Real-time Updates', value: 100, suffix: '%' },
+    { label: 'Secure Authentication', value: 100, suffix: '%' },
+    { label: 'Responsive UI', value: 99, suffix: '%' }
+  ],
+  features: [
+    'Supabase Authentication',
+    'Create & Manage Posts',
+    'Upvotes & Downvotes',
+    'Nested Comments & Discussions',
+    'Real-time Database Updates',
+    'PostgreSQL with Row Level Security (RLS)',
+    'Responsive Modern UI',
+    'Optimized Performance'
+  ]
+}
 ];
